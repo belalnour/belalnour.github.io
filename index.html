@@ -254,7 +254,7 @@
 <script>
 // The Video & Reels grid is driven by reels.json so new reels can be added
 // by editing that file on GitHub. The static cards above are the fallback.
-fetch('reels.json').then(function(r){return r.json()}).then(function(items){
+fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
   if(!Array.isArray(items)||!items.length) return;
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var grid=document.querySelector('#video .grid');
