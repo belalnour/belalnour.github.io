@@ -72,6 +72,12 @@
   .vmodal.open{display:flex}
   .vmodal video{max-width:100%;max-height:88vh;border-radius:12px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6)}
   .vmodal .vclose{position:absolute;top:16px;right:20px;color:#fff;font-size:2.2rem;background:none;border:0;cursor:pointer;line-height:1;font-family:inherit}
+  .vmodal .vnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(200,16,46,.92);color:#fff;font-size:1.6rem;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;font-family:inherit}
+  .vmodal.multi .vnav{display:flex}
+  .vmodal .vprev{left:10px}
+  .vmodal .vnext{right:10px}
+  .vmodal .vcount{position:absolute;top:18px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.55);padding:4px 14px;border-radius:999px;font-size:.85rem;display:none}
+  .vmodal.multi .vcount{display:block}
 
   .about{border-top:1px solid var(--line)}
   .about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
@@ -143,27 +149,27 @@
         <img src="img/vigor-gym-reel.webp" alt="Vigor Gym reel by Belal Nour" loading="lazy">
         <div class="label"><b>Vigor Gym</b><small>Instagram</small></div>
       </a>
-      <a class="card has-video" data-video="vid/reels.web.mp4" href="https://www.behance.net/gallery/211705501/REELS" target="_blank" rel="noopener">
+      <a class="card has-video" data-video="vid/reels-01.web.mp4" href="https://www.behance.net/gallery/211705501/REELS" target="_blank" rel="noopener">
         <img src="img/reels.webp" alt="Reels — short-form video work by Belal Nour" loading="lazy">
         <div class="label"><b>Reels</b><small>Commercial</small></div>
       </a>
-      <a class="card has-video" data-video="vid/fitness-in-motion.web.mp4" href="https://www.behance.net/gallery/258097031/FITNESS-IN-MOTION" target="_blank" rel="noopener">
+      <a class="card has-video" data-video="vid/fitness-in-motion-01.web.mp4" href="https://www.behance.net/gallery/258097031/FITNESS-IN-MOTION" target="_blank" rel="noopener">
         <img src="img/fitness-in-motion.webp" alt="Fitness in Motion — gym reels by Belal Nour" loading="lazy">
         <div class="label"><b>Fitness in Motion</b><small>Gym</small></div>
       </a>
-      <a class="card has-video" data-video="vid/club-scene.web.mp4" href="https://www.behance.net/gallery/258800437/CLUB-SCENE" target="_blank" rel="noopener">
+      <a class="card has-video" data-video="vid/club-scene-01.web.mp4" href="https://www.behance.net/gallery/258800437/CLUB-SCENE" target="_blank" rel="noopener">
         <img src="img/club-scene.webp" alt="Club Scene — sports club coverage by Belal Nour" loading="lazy">
         <div class="label"><b>Club Scene</b><small>Sports</small></div>
       </a>
-      <a class="card has-video" data-video="vid/al-ahram-home.web.mp4" href="https://www.behance.net/gallery/258802301/AL-AHRAM-HOME" target="_blank" rel="noopener">
+      <a class="card has-video" data-video="vid/al-ahram-home-01.web.mp4" href="https://www.behance.net/gallery/258802301/AL-AHRAM-HOME" target="_blank" rel="noopener">
         <img src="img/al-ahram-home.webp" alt="Al-Ahram Home — product reels by Belal Nour" loading="lazy">
         <div class="label"><b>Al-Ahram Home</b><small>Product</small></div>
       </a>
-      <a class="card has-video" data-video="vid/automotive-visuals.web.mp4" href="https://www.behance.net/gallery/258798487/Automotive-Visuals" target="_blank" rel="noopener">
+      <a class="card has-video" data-video="vid/automotive-visuals-01.web.mp4" href="https://www.behance.net/gallery/258798487/Automotive-Visuals" target="_blank" rel="noopener">
         <img src="img/automotive-visuals.webp" alt="Automotive Visuals — car showroom reels by Belal Nour" loading="lazy">
         <div class="label"><b>Automotive Visuals</b><small>Showroom</small></div>
       </a>
-      <a class="card has-video" data-video="vid/manufacturing-in-motion.web.mp4" href="https://www.behance.net/gallery/258036205/Manufacturing-in-Motion" target="_blank" rel="noopener">
+      <a class="card has-video" data-video="vid/manufacturing-in-motion-01.web.mp4" href="https://www.behance.net/gallery/258036205/Manufacturing-in-Motion" target="_blank" rel="noopener">
         <img src="img/manufacturing-in-motion.webp" alt="Manufacturing in Motion — factory video by Belal Nour" loading="lazy">
         <div class="label"><b>Manufacturing in Motion</b><small>Industrial</small></div>
       </a>
@@ -241,6 +247,9 @@
   </div>
   <div class="vmodal" id="vmodal" role="dialog" aria-label="Video player">
     <button class="vclose" id="vclose" aria-label="Close video">&times;</button>
+    <span class="vcount" id="vcount"></span>
+    <button class="vnav vprev" id="vprev" aria-label="Previous video">&#8249;</button>
+    <button class="vnav vnext" id="vnext" aria-label="Next video">&#8250;</button>
     <video id="vplayer" controls playsinline preload="metadata"></video>
   </div>
 </main>
@@ -259,9 +268,12 @@ fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(f
   var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var grid=document.querySelector('#video .grid');
   if(!grid) return;
+  playlists=[];
   grid.innerHTML=items.map(function(it){
-    var cls=it.video?'card has-video':'card';
-    var dv=it.video?' data-video="'+esc(it.video)+'"':'';
+    var vids=it.videos||(it.video?[it.video]:null);
+    var cls=vids?'card has-video':'card';
+    var dv=vids?' data-video="'+esc(vids[0])+'" data-idx="'+playlists.length+'"':'';
+    if(vids) playlists.push(vids);
     return '<a class="'+cls+'"'+dv+' href="'+esc(it.link)+'" target="_blank" rel="noopener">'+
       '<img src="'+esc(it.image)+'" alt="'+esc(it.title)+' by Belal Nour" loading="lazy">'+
       '<div class="label"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></a>';
@@ -271,16 +283,26 @@ fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(f
   if(c) c.textContent=items.length+' projects';
 }).catch(function(){});
 
-var vmodal=document.getElementById('vmodal'),vplayer=document.getElementById('vplayer');
+var vmodal=document.getElementById('vmodal'),vplayer=document.getElementById('vplayer'),vcount=document.getElementById('vcount');
+var playlists=[],curList=null,curIdx=0;
+function showVideo(i){
+  curIdx=(i+curList.length)%curList.length;
+  vplayer.src=curList[curIdx];
+  vcount.textContent=(curIdx+1)+' / '+curList.length;
+  vmodal.classList.toggle('multi',curList.length>1);
+  vplayer.play().catch(function(){});
+}
 function closeVideo(){vmodal.classList.remove('open');vplayer.pause();vplayer.removeAttribute('src');vplayer.load()}
+document.getElementById('vprev').addEventListener('click',function(){showVideo(curIdx-1)});
+document.getElementById('vnext').addEventListener('click',function(){showVideo(curIdx+1)});
 function bindVideoCards(){
   document.querySelectorAll('a[data-video]').forEach(function(a){
     if(a.dataset.bound) return; a.dataset.bound='1';
     a.addEventListener('click',function(e){
       e.preventDefault();
-      vplayer.src=a.dataset.video;
+      curList=a.dataset.idx?playlists[+a.dataset.idx]:[a.dataset.video];
+      showVideo(0);
       vmodal.classList.add('open');
-      vplayer.play().catch(function(){});
     });
   });
 }
