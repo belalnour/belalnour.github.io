@@ -77,7 +77,36 @@
   .vmodal .vprev{left:10px}
   .vmodal .vnext{right:10px}
   .vmodal .vcount{position:absolute;top:18px;left:50%;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.55);padding:4px 14px;border-radius:999px;font-size:.85rem;display:none}
+  .card.has-folder::after{content:"";position:absolute;left:50%;top:33%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(200,16,46,.92) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M4 6.5A1.5 1.5 0 0 1 5.5 5h4l1.6 2H18.5A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/></svg>') center/26px 26px no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .18s ease}
+  .card.has-folder:hover::after{transform:translate(-50%,-50%) scale(1.08)}
   .vmodal.multi .vcount{display:block}
+
+  /* Real Estate folder: reels side by side, swipe between them, tap one to play */
+  .folder{position:fixed;inset:0;background:#07080b;z-index:70;display:none;flex-direction:column;padding:22px 0 0}
+  .folder.open{display:flex}
+  .folder-head{display:flex;justify-content:space-between;align-items:flex-start;padding:0 22px 12px;color:#fff}
+  .folder-head b{display:block;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
+  .folder-head small{color:#9aa2ad;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+  .folder .fclose{background:none;border:0;color:#fff;font-size:2rem;line-height:1;cursor:pointer;font-family:inherit;padding:0 4px}
+  .fstrip{position:relative;flex:1;display:flex;gap:16px;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 22px 18px;cursor:grab;touch-action:pan-x}
+  .fstrip.dragging{cursor:grabbing;scroll-snap-type:none}
+  .fstrip::-webkit-scrollbar{height:6px}
+  .fstrip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px}
+  .fcard{position:relative;flex:0 0 auto;width:min(76vw,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;scroll-snap-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:pointer}
+  .fcard img{width:100%;height:100%;object-fit:cover;display:block}
+  .fcard video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .fcard .fplay{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(200,16,46,.92) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M9 6.5v11l9-5.5z"/></svg>') center 55% 50%/26px 26px no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .fcard.playing .fplay{display:none}
+  .fcard .flabel{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.75) 100%);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .fcard .flabel b{font-weight:700;font-size:.98rem}
+  .fcard .flabel small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#c9cfd8}
+  .fcard.playing .flabel{display:none}
+  .fnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;font-family:inherit;z-index:2}
+  .folder.multi .fnav{display:flex}
+  .fnav.fprev{left:8px}
+  .fnav.fnext{right:8px}
+  @media(max-width:700px){.folder .fnav{display:none!important}}
+  .fhint{color:#7f8792;font-size:.8rem;text-align:center;padding:0 22px 20px}
 
   .about{border-top:1px solid var(--line)}
   .about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
@@ -173,6 +202,10 @@
         <img src="img/manufacturing-in-motion.webp" alt="Manufacturing in Motion — factory video by Belal Nour" loading="lazy">
         <div class="label"><b>Manufacturing in Motion</b><small>Industrial</small></div>
       </a>
+      <a class="card has-folder" data-folder="real-estate.json" data-title="Real Estate" href="#video">
+        <img src="img/real-estate-cover.webp" alt="Real Estate — property reels by Belal Nour in Alexandria and the North Coast" loading="lazy">
+        <div class="label"><b>Real Estate</b><small>Property</small></div>
+      </a>
     </div>
   </section>
 
@@ -252,6 +285,16 @@
     <button class="vnav vnext" id="vnext" aria-label="Next video">&#8250;</button>
     <video id="vplayer" controls playsinline preload="metadata"></video>
   </div>
+  <div class="folder" id="folder" role="dialog" aria-label="Real Estate reels">
+    <div class="folder-head">
+      <div><b id="ftitle">Real Estate</b><small id="fcount"></small></div>
+      <button class="fclose" id="fclose" aria-label="Close folder">&times;</button>
+    </div>
+    <div class="fstrip" id="fstrip"></div>
+    <p class="fhint">Swipe to move between the reels &middot; tap one to play</p>
+    <button class="fnav fprev" id="fprev" aria-label="Previous reel">&#8249;</button>
+    <button class="fnav fnext" id="fnext" aria-label="Next reel">&#8250;</button>
+  </div>
 </main>
 
 <footer>
@@ -263,22 +306,27 @@
 <script>
 // The Video & Reels grid is driven by reels.json so new reels can be added
 // by editing that file on GitHub. The static cards above are the fallback.
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
   if(!Array.isArray(items)||!items.length) return;
-  var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var grid=document.querySelector('#video .grid');
   if(!grid) return;
   playlists=[];
   grid.innerHTML=items.map(function(it){
     var vids=it.videos||(it.video?[it.video]:null);
-    var cls=vids?'card has-video':'card';
+    var isFolder=!!it.folder;
+    var cls=vids?'card has-video':(isFolder?'card has-folder':'card');
     var dv=vids?' data-video="'+esc(vids[0])+'" data-idx="'+playlists.length+'"':'';
+    if(isFolder) dv=' data-folder="'+esc(it.folder)+'" data-title="'+esc(it.title)+'"';
     if(vids) playlists.push(vids);
-    return '<a class="'+cls+'"'+dv+' href="'+esc(it.link)+'" target="_blank" rel="noopener">'+
+    var href=isFolder?'#video':esc(it.link);
+    var blank=isFolder?'':' target="_blank" rel="noopener"';
+    return '<a class="'+cls+'"'+dv+' href="'+href+'"'+blank+'>'+
       '<img src="'+esc(it.image)+'" alt="'+esc(it.title)+' by Belal Nour" loading="lazy">'+
       '<div class="label"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></a>';
   }).join('');
   bindVideoCards();
+  bindFolderCards();
   var c=document.querySelector('#video .count');
   if(c) c.textContent=items.length+' projects';
 }).catch(function(){});
@@ -310,6 +358,86 @@ document.getElementById('vclose').addEventListener('click',closeVideo);
 vmodal.addEventListener('click',function(e){if(e.target===vmodal)closeVideo()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVideo()});
 bindVideoCards();
+
+// ---- Real Estate folder: reels shown side by side, swipe to move, tap to play ----
+var folder=document.getElementById('folder'),fstrip=document.getElementById('fstrip'),ftitle=document.getElementById('ftitle'),fcount=document.getElementById('fcount');
+var dragMoved=false;
+function stopAllVideos(){fstrip.querySelectorAll('video').forEach(function(v){v.pause()})}
+function closeFolder(){
+  stopAllVideos();
+  folder.classList.remove('open');
+  document.body.style.overflow='';
+  fstrip.innerHTML='';
+}
+function playCard(card){
+  if(card.dataset.playing) return;
+  fstrip.querySelectorAll('.fcard').forEach(function(c){
+    if(c!==card&&c.dataset.playing){var v=c.querySelector('video');if(v)v.pause()}
+  });
+  var v=document.createElement('video');
+  v.src=card.dataset.src;v.poster=card.dataset.poster;v.controls=true;v.playsInline=true;v.preload='metadata';
+  var img=card.querySelector('img'),badge=card.querySelector('.fplay');
+  if(img)img.remove();if(badge)badge.remove();
+  card.appendChild(v);
+  card.classList.add('playing');card.dataset.playing='1';
+  v.play().catch(function(){});
+}
+function bindStripCards(){
+  fstrip.querySelectorAll('.fcard').forEach(function(c){
+    if(c.dataset.bound) return;c.dataset.bound='1';
+    c.addEventListener('click',function(){if(dragMoved){dragMoved=false;return}playCard(c)});
+  });
+}
+function openFolder(file,title){
+  fetch(file,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
+    items=Array.isArray(items)?items:[];
+    ftitle.textContent=title||'Real Estate';
+    fcount.textContent=items.length+(items.length===1?' reel':' reels');
+    fstrip.innerHTML=items.map(function(it){
+      return '<div class="fcard" data-src="'+esc(it.video)+'" data-poster="'+esc(it.poster)+'">'+
+        '<img src="'+esc(it.poster)+'" alt="'+esc(it.title)+' reel" loading="lazy">'+
+        '<span class="fplay"></span>'+
+        '<div class="flabel"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></div>';
+    }).join('');
+    folder.classList.toggle('multi',items.length>1);
+    folder.classList.add('open');
+    document.body.style.overflow='hidden';
+    fstrip.scrollLeft=0;
+    bindStripCards();
+  }).catch(function(){});
+}
+function bindFolderCards(){
+  document.querySelectorAll('[data-folder]').forEach(function(a){
+    if(a.dataset.fbound) return;a.dataset.fbound='1';
+    a.addEventListener('click',function(e){e.preventDefault();openFolder(a.dataset.folder,a.dataset.title)});
+  });
+}
+document.getElementById('fclose').addEventListener('click',closeFolder);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&folder.classList.contains('open'))closeFolder()});
+document.getElementById('fprev').addEventListener('click',function(){stepStrip(-1)});
+document.getElementById('fnext').addEventListener('click',function(){stepStrip(1)});
+function stepStrip(dir){
+  var card=fstrip.querySelector('.fcard');
+  var step=card?card.getBoundingClientRect().width+16:fstrip.clientWidth*0.8;
+  fstrip.scrollBy({left:dir*step,behavior:'smooth'});
+}
+(function(){
+  var down=false,startX=0,startScroll=0;
+  fstrip.addEventListener('pointerdown',function(e){
+    if(e.target.closest('video')) return;
+    down=true;dragMoved=false;startX=e.clientX;startScroll=fstrip.scrollLeft;
+    fstrip.classList.add('dragging');
+  });
+  window.addEventListener('pointermove',function(e){
+    if(!down) return;
+    var dx=e.clientX-startX;
+    if(Math.abs(dx)>6) dragMoved=true;
+    if(dragMoved) fstrip.scrollLeft=startScroll-dx;
+  });
+  window.addEventListener('pointerup',function(){down=false;fstrip.classList.remove('dragging')});
+  window.addEventListener('pointercancel',function(){down=false;fstrip.classList.remove('dragging')});
+})();
+bindFolderCards();
 </script>
 </body>
 </html>

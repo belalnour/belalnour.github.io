@@ -114,5 +114,11 @@
       "vid/manufacturing-in-motion-07.web.mp4",
       "vid/manufacturing-in-motion-08.web.mp4"
     ]
+  },
+  {
+    "title": "Real Estate",
+    "tag": "Property",
+    "image": "img/real-estate-cover.webp",
+    "folder": "real-estate.json"
   }
 ]
