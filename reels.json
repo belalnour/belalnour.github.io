@@ -2,7 +2,7 @@
  {
   "title": "Event Coverage",
   "tag": "Events",
-  "image": "img/reels.webp",
+  "image": "img/reels-1c016e7.webp",
   "videos": [
    "vid/reels-01.web.mp4",
    "vid/reels-02.web.mp4",
@@ -15,7 +15,7 @@
  {
   "title": "Manufacturing in Motion",
   "tag": "Industrial",
-  "image": "img/manufacturing-in-motion.webp",
+  "image": "img/manufacturing-in-motion-5a654ea.webp",
   "videos": [
    "vid/manufacturing-in-motion-01.web.mp4",
    "vid/manufacturing-in-motion-02.web.mp4",
@@ -115,7 +115,7 @@
  {
   "title": "Real Estate",
   "tag": "Property",
-  "image": "img/real-estate-cover.webp",
+  "image": "img/real-estate-cover-f4f6bbf.webp",
   "folder": "real-estate.json"
  }
 ]
