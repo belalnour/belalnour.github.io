@@ -24,7 +24,7 @@
     "tag": "Packaging",
     "image": "img/milkana.webp",
     "images": [
-      "img/milkana.webp"
+      "img/milkana/01.webp"
     ],
     "cover": "img/milkana.webp",
     "group": "packaging"
@@ -34,7 +34,11 @@
     "tag": "Products",
     "image": "img/sarai-market-products.webp",
     "images": [
-      "img/sarai-market-products.webp"
+      "img/sarai-market/01.webp",
+      "img/sarai-market/02.webp",
+      "img/sarai-market/03.webp",
+      "img/sarai-market/04.webp",
+      "img/sarai-market/05.webp"
     ],
     "cover": "img/sarai-market-products.webp",
     "group": "packaging"
@@ -44,7 +48,14 @@
     "tag": "Branding",
     "image": "img/pizza-rema.webp",
     "images": [
-      "img/pizza-rema.webp"
+      "img/pizza-rema/01.webp",
+      "img/pizza-rema/02.webp",
+      "img/pizza-rema/03.webp",
+      "img/pizza-rema/04.webp",
+      "img/pizza-rema/05.webp",
+      "img/pizza-rema/06.webp",
+      "img/pizza-rema/07.webp",
+      "img/pizza-rema/08.webp"
     ],
     "cover": "img/pizza-rema.webp",
     "group": "packaging"
@@ -54,7 +65,11 @@
     "tag": "Campaigns",
     "image": "img/social-media.webp",
     "images": [
-      "img/social-media.webp"
+      "img/social-media/01.webp",
+      "img/social-media/02.webp",
+      "img/social-media/03.webp",
+      "img/social-media/04.webp",
+      "img/social-media/05.webp"
     ],
     "cover": "img/social-media.webp",
     "group": "design"
@@ -64,7 +79,7 @@
     "tag": "Identity",
     "image": "img/logos.webp",
     "images": [
-      "img/logos.webp"
+      "img/logos/01.webp"
     ],
     "cover": "img/logos.webp",
     "group": "design"
