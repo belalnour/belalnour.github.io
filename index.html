@@ -90,6 +90,7 @@
   .folder .fclose{background:none;border:0;color:#fff;font-size:2rem;line-height:1;cursor:pointer;font-family:inherit;padding:0 4px}
   .fstrip{position:relative;flex:1;display:flex;gap:16px;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 22px 18px;cursor:grab;touch-action:pan-x}
   .fstrip.dragging{cursor:grabbing;scroll-snap-type:none}
+  .fstrip.fits{justify-content:center}
   .fstrip::-webkit-scrollbar{height:6px}
   .fstrip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px}
   .fcard{position:relative;flex:0 0 auto;width:min(76vw,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;scroll-snap-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:pointer}
@@ -400,6 +401,8 @@ function openFolder(file,title){
         '<div class="flabel"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></div>';
     }).join('');
     folder.classList.toggle('multi',items.length>1);
+    fstrip.classList.remove('fits');
+    setTimeout(function(){if(fstrip.scrollWidth<=fstrip.clientWidth+2)fstrip.classList.add('fits')},0);
     folder.classList.add('open');
     document.body.style.overflow='hidden';
     fstrip.scrollLeft=0;
