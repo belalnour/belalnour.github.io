@@ -3,36 +3,64 @@
     "title": "Packaging & Print",
     "tag": "Packaging",
     "image": "img/packaging-print.webp",
-    "link": "https://www.behance.net/gallery/258801461/PACKAGING-PRINT"
+    "images": [
+      "img/packaging-print/01.webp",
+      "img/packaging-print/02.webp",
+      "img/packaging-print/03.webp",
+      "img/packaging-print/04.webp",
+      "img/packaging-print/05.webp",
+      "img/packaging-print/06.webp",
+      "img/packaging-print/07.webp",
+      "img/packaging-print/08.webp",
+      "img/packaging-print/09.webp",
+      "img/packaging-print/10.webp",
+      "img/packaging-print/11.webp"
+    ],
+    "cover": "img/packaging-print.webp"
   },
   {
     "title": "Milkana",
     "tag": "Packaging",
     "image": "img/milkana.webp",
-    "link": "https://www.behance.net/gallery/236474333/MILKANA"
+    "images": [
+      "img/milkana.webp"
+    ],
+    "cover": "img/milkana.webp"
   },
   {
     "title": "Pizza Rema",
     "tag": "Branding",
     "image": "img/pizza-rema.webp",
-    "link": "https://www.behance.net/gallery/191261677/PIZZA-REMA"
+    "images": [
+      "img/pizza-rema.webp"
+    ],
+    "cover": "img/pizza-rema.webp"
   },
   {
     "title": "Logos",
     "tag": "Identity",
     "image": "img/logos.webp",
-    "link": "https://www.behance.net/gallery/190783825/Logos"
+    "images": [
+      "img/logos.webp"
+    ],
+    "cover": "img/logos.webp"
   },
   {
     "title": "Social Media",
     "tag": "Campaigns",
     "image": "img/social-media.webp",
-    "link": "https://www.behance.net/gallery/190775327/Social-Media"
+    "images": [
+      "img/social-media.webp"
+    ],
+    "cover": "img/social-media.webp"
   },
   {
     "title": "Sarai Market",
     "tag": "Products",
     "image": "img/sarai-market-products.webp",
-    "link": "https://www.behance.net/gallery/190777041/Sarai-Market-products"
+    "images": [
+      "img/sarai-market-products.webp"
+    ],
+    "cover": "img/sarai-market-products.webp"
   }
 ]

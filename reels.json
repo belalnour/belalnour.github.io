@@ -2,7 +2,6 @@
   {
     "title": "Reels",
     "tag": "Commercial",
-    "link": "https://www.behance.net/gallery/211705501/REELS",
     "image": "img/reels.webp",
     "videos": [
       "vid/reels-01.web.mp4",
@@ -32,7 +31,6 @@
   {
     "title": "Fitness in Motion",
     "tag": "Gym",
-    "link": "https://www.behance.net/gallery/258097031/FITNESS-IN-MOTION",
     "image": "img/fitness-in-motion.webp",
     "videos": [
       "vid/fitness-in-motion-01.web.mp4",
@@ -55,7 +53,6 @@
   {
     "title": "Club Scene",
     "tag": "Sports",
-    "link": "https://www.behance.net/gallery/258800437/CLUB-SCENE",
     "image": "img/club-scene.webp",
     "videos": [
       "vid/club-scene-01.web.mp4",
@@ -66,7 +63,6 @@
   {
     "title": "Al-Ahram Home",
     "tag": "Product",
-    "link": "https://www.behance.net/gallery/258802301/AL-AHRAM-HOME",
     "image": "img/al-ahram-home.webp",
     "videos": [
       "vid/al-ahram-home-01.web.mp4",
@@ -80,7 +76,6 @@
   {
     "title": "Automotive Visuals",
     "tag": "Showroom",
-    "link": "https://www.behance.net/gallery/258798487/Automotive-Visuals",
     "image": "img/automotive-visuals.webp",
     "videos": [
       "vid/automotive-visuals-01.web.mp4",
@@ -96,7 +91,6 @@
   {
     "title": "Manufacturing in Motion",
     "tag": "Industrial",
-    "link": "https://www.behance.net/gallery/258036205/Manufacturing-in-Motion",
     "image": "img/manufacturing-in-motion.webp",
     "videos": [
       "vid/manufacturing-in-motion-01.web.mp4",
