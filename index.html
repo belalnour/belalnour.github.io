@@ -88,18 +88,19 @@
   .folder-head b{display:block;font-size:1.15rem;font-weight:700;letter-spacing:-.01em}
   .folder-head small{color:#9aa2ad;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
   .folder .fclose{background:none;border:0;color:#fff;font-size:2rem;line-height:1;cursor:pointer;font-family:inherit;padding:0 4px}
-  .fstrip{position:relative;flex:1;display:flex;gap:16px;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:6px 22px 18px;cursor:grab;touch-action:pan-x}
-  .fstrip.dragging{cursor:grabbing;scroll-snap-type:none}
+  .fstrip{position:relative;flex:1;display:flex;gap:16px;align-items:center;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;padding:6px 22px 18px;cursor:grab;touch-action:pan-x}
+  .fstrip.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
   .fstrip.fits{justify-content:center}
   .fstrip::-webkit-scrollbar{height:6px}
   .fstrip::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:99px}
-  .fcard{position:relative;flex:0 0 auto;width:min(76vw,300px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;scroll-snap-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:pointer}
+  .fcard{position:relative;flex:0 0 auto;width:min(84vw,400px);aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;scroll-snap-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5);cursor:pointer}
   .fcard img{width:100%;height:100%;object-fit:cover;display:block}
-  .fcard video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+  .fcard video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
   .fcard .fplay{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(200,16,46,.92) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="white" d="M9 6.5v11l9-5.5z"/></svg>') center 55% 50%/26px 26px no-repeat;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   .fcard.playing .fplay{display:none}
   .fcard .flabel{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.75) 100%);display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .fcard .flabel b{font-weight:700;font-size:.98rem}
+  .fcard .flabel b[dir]{font-size:1.02rem;line-height:1.45;direction:rtl;text-align:right;letter-spacing:0}
   .fcard .flabel small{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#c9cfd8}
   .fcard.playing .flabel{display:none}
   .fnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1.6rem;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1;font-family:inherit;z-index:2}
@@ -107,9 +108,10 @@
   .fnav.fprev{left:8px}
   .fnav.fnext{right:8px}
   @media(max-width:700px){.folder .fnav{display:none!important}}
+  @media(max-width:700px){.fcard{width:calc(100vw - 44px)}.fstrip{gap:12px}}
   .fhint{color:#7f8792;font-size:.8rem;text-align:center;padding:0 22px 20px}
-  .fcard.is-image{cursor:zoom-in;aspect-ratio:4/5;width:min(82vw,380px)}
-  .fcard.is-image img{object-fit:contain;background:#0d0f13}
+  .fcard.is-image{cursor:zoom-in;aspect-ratio:4/5}
+  .fcard.is-image img{object-fit:cover;background:#0d0f13}
   .lightbox{position:fixed;inset:0;background:rgba(4,5,8,.97);z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
   .lightbox.open{display:flex}
   .lightbox img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
@@ -284,13 +286,6 @@
     </div>
   </div>
   </div>
-  <div class="vmodal" id="vmodal" role="dialog" aria-label="Video player">
-    <button class="vclose" id="vclose" aria-label="Close video">&times;</button>
-    <span class="vcount" id="vcount"></span>
-    <button class="vnav vprev" id="vprev" aria-label="Previous video">&#8249;</button>
-    <button class="vnav vnext" id="vnext" aria-label="Next video">&#8250;</button>
-    <video id="vplayer" controls playsinline preload="metadata"></video>
-  </div>
   <div class="folder" id="folder" role="dialog" aria-label="Real Estate reels">
     <div class="folder-head">
       <div><b id="ftitle">Real Estate</b><small id="fcount"></small></div>
@@ -346,7 +341,7 @@ function renderFolder(items,title,link){
     return '<div class="fcard" data-src="'+esc(it.video)+'" data-poster="'+esc(p)+'">'+
       '<img src="'+esc(p)+'" alt="'+esc(it.title||'reel')+'" loading="lazy">'+
       '<span class="fplay"></span>'+
-      '<div class="flabel"><b>'+esc(it.title||'')+'</b><small>'+num+'</small></div></div>';
+      '<div class="flabel"><b'+(it.label?' dir="rtl"':'')+'>'+esc(it.label||'')+'</b><small>'+num+'</small></div></div>';
   }).join('');
   folder.classList.toggle('multi',items.length>1);
   folder.classList.add('open');
@@ -425,7 +420,7 @@ fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(f
     var isFolder=!!it.folder;
     var cls=vids?'card has-folder':(isFolder?'card has-folder':'card');
     var dv='';
-    if(vids) dv=' data-videos="'+esc(vids.join('|'))+'" data-title="'+esc(it.title)+'" data-link="'+esc(it.link||'')+'"';
+    if(vids) dv=' data-videos="'+esc(JSON.stringify(vids))+'" data-title="'+esc(it.title)+'" data-link="'+esc(it.link||'')+'"';
     if(isFolder) dv=' data-folder="'+esc(it.folder)+'" data-title="'+esc(it.title)+'"';
     return '<a class="'+cls+'"'+dv+' href="#video">'+
       '<img src="'+esc(it.image)+'" alt="'+esc(it.title)+' by Belal Nour" loading="lazy">'+
@@ -441,8 +436,12 @@ function bindVideoCards(){
     if(a.dataset.vbound) return;a.dataset.vbound='1';
     a.addEventListener('click',function(e){
       e.preventDefault();
-      var vids=a.dataset.videos.split('|');
-      renderFolder(vids.map(function(v){return {video:v,title:a.dataset.title,tag:''}}),a.dataset.title,a.dataset.link);
+      var vids=[];
+      try{vids=JSON.parse(a.dataset.videos||'[]')}catch(err){vids=[]}
+      renderFolder(vids.map(function(v){
+        if(typeof v==='string') return {video:v,title:a.dataset.title,tag:''};
+        return {video:v.video,poster:v.poster,label:v.label,title:v.title||a.dataset.title,tag:''};
+      }),a.dataset.title,a.dataset.link);
     });
   });
   document.querySelectorAll('#video [data-folder]').forEach(function(a){

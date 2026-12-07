@@ -55,9 +55,18 @@
     "tag": "Sports",
     "image": "img/club-scene.webp",
     "videos": [
-      "vid/club-scene-01.web.mp4",
-      "vid/club-scene-02.web.mp4",
-      "vid/club-scene-03.web.mp4"
+      {
+        "video": "vid/club-scene-01.web.mp4",
+        "label": "باسكت بول النادي الأولمبي"
+      },
+      {
+        "video": "vid/club-scene-02.web.mp4",
+        "label": "كورف بول"
+      },
+      {
+        "video": "vid/club-scene-03.web.mp4",
+        "label": "كورف بول"
+      }
     ]
   },
   {
