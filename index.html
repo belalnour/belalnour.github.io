@@ -427,6 +427,7 @@ function stepStrip(dir){
 (function(){
   var down=false,startX=0,startScroll=0;
   fstrip.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse') return;
     if(e.target.closest('video')) return;
     down=true;dragMoved=false;startX=e.clientX;startScroll=fstrip.scrollLeft;
     fstrip.classList.add('dragging');
