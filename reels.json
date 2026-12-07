@@ -15,6 +15,14 @@
   ]
  },
  {
+  "title": "Teaching Platforms",
+  "tag": "Education",
+  "image": "img/teaching-platforms.webp",
+  "videos": [
+   "vid/teaching-platforms-01.web.mp4"
+  ]
+ },
+ {
   "title": "Fitness in Motion",
   "tag": "Gym",
   "image": "img/fitness-in-motion.webp",
