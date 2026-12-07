@@ -1,7 +1,7 @@
 [
  {
-  "title": "Reels",
-  "tag": "Commercial",
+  "title": "Event Coverage",
+  "tag": "Events",
   "image": "img/reels.webp",
   "videos": [
    "vid/reels-01.web.mp4",
@@ -13,11 +13,18 @@
   ]
  },
  {
-  "title": "Teaching Platforms",
-  "tag": "Education",
-  "image": "img/teaching-platforms.webp",
+  "title": "Manufacturing in Motion",
+  "tag": "Industrial",
+  "image": "img/manufacturing-in-motion.webp",
   "videos": [
-   "vid/teaching-platforms-01.web.mp4"
+   "vid/manufacturing-in-motion-01.web.mp4",
+   "vid/manufacturing-in-motion-02.web.mp4",
+   "vid/manufacturing-in-motion-03.web.mp4",
+   "vid/manufacturing-in-motion-04.web.mp4",
+   "vid/manufacturing-in-motion-05.web.mp4",
+   "vid/manufacturing-in-motion-06.web.mp4",
+   "vid/manufacturing-in-motion-07.web.mp4",
+   "vid/manufacturing-in-motion-08.web.mp4"
   ]
  },
  {
@@ -98,18 +105,11 @@
   ]
  },
  {
-  "title": "Manufacturing in Motion",
-  "tag": "Industrial",
-  "image": "img/manufacturing-in-motion.webp",
+  "title": "Teaching Platforms",
+  "tag": "Education",
+  "image": "img/teaching-platforms.webp",
   "videos": [
-   "vid/manufacturing-in-motion-01.web.mp4",
-   "vid/manufacturing-in-motion-02.web.mp4",
-   "vid/manufacturing-in-motion-03.web.mp4",
-   "vid/manufacturing-in-motion-04.web.mp4",
-   "vid/manufacturing-in-motion-05.web.mp4",
-   "vid/manufacturing-in-motion-06.web.mp4",
-   "vid/manufacturing-in-motion-07.web.mp4",
-   "vid/manufacturing-in-motion-08.web.mp4"
+   "vid/teaching-platforms-01.web.mp4"
   ]
  },
  {
