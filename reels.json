@@ -1,121 +1,118 @@
 [
-  {
-    "title": "Reels",
-    "tag": "Commercial",
-    "image": "img/reels.webp",
-    "videos": [
-      "vid/reels-01.web.mp4",
-      "vid/reels-02.web.mp4",
-      "vid/reels-03.web.mp4",
-      "vid/reels-04.web.mp4",
-      "vid/reels-05.web.mp4",
-      "vid/reels-06.web.mp4",
-      "vid/reels-07.web.mp4",
-      "vid/reels-08.web.mp4",
-      "vid/reels-09.web.mp4",
-      "vid/reels-10.web.mp4",
-      "vid/reels-11.web.mp4",
-      "vid/reels-12.web.mp4",
-      "vid/reels-13.web.mp4",
-      "vid/reels-14.web.mp4",
-      "vid/reels-15.web.mp4",
-      "vid/reels-16.web.mp4",
-      "vid/reels-17.web.mp4",
-      "vid/reels-18.web.mp4",
-      "vid/reels-19.web.mp4",
-      "vid/reels-20.web.mp4",
-      "vid/reels-21.web.mp4",
-      "vid/reels-22.web.mp4"
-    ]
-  },
-  {
-    "title": "Fitness in Motion",
-    "tag": "Gym",
-    "image": "img/fitness-in-motion.webp",
-    "videos": [
-      "vid/fitness-in-motion-01.web.mp4",
-      "vid/fitness-in-motion-02.web.mp4",
-      "vid/fitness-in-motion-03.web.mp4",
-      "vid/fitness-in-motion-04.web.mp4",
-      "vid/fitness-in-motion-05.web.mp4",
-      "vid/fitness-in-motion-06.web.mp4",
-      "vid/fitness-in-motion-07.web.mp4",
-      "vid/fitness-in-motion-08.web.mp4",
-      "vid/fitness-in-motion-09.web.mp4",
-      "vid/fitness-in-motion-10.web.mp4",
-      "vid/fitness-in-motion-11.web.mp4",
-      "vid/fitness-in-motion-12.web.mp4",
-      "vid/fitness-in-motion-13.web.mp4",
-      "vid/fitness-in-motion-14.web.mp4",
-      "vid/fitness-in-motion-15.web.mp4"
-    ]
-  },
-  {
-    "title": "Club Scene",
-    "tag": "Sports",
-    "image": "img/club-scene.webp",
-    "videos": [
-      {
-        "video": "vid/club-scene-01.web.mp4",
-        "label": "باسكت بول النادي الأولمبي"
-      },
-      {
-        "video": "vid/club-scene-02.web.mp4",
-        "label": "كورف بول"
-      },
-      {
-        "video": "vid/club-scene-03.web.mp4",
-        "label": "كورف بول"
-      }
-    ]
-  },
-  {
-    "title": "Al-Ahram Home",
-    "tag": "Product",
-    "image": "img/al-ahram-home.webp",
-    "videos": [
-      "vid/al-ahram-home-01.web.mp4",
-      "vid/al-ahram-home-02.web.mp4",
-      "vid/al-ahram-home-03.web.mp4",
-      "vid/al-ahram-home-04.web.mp4",
-      "vid/al-ahram-home-05.web.mp4",
-      "vid/al-ahram-home-06.web.mp4"
-    ]
-  },
-  {
-    "title": "Automotive Visuals",
-    "tag": "Showroom",
-    "image": "img/automotive-visuals.webp",
-    "videos": [
-      "vid/automotive-visuals-01.web.mp4",
-      "vid/automotive-visuals-02.web.mp4",
-      "vid/automotive-visuals-03.web.mp4",
-      "vid/automotive-visuals-04.web.mp4",
-      "vid/automotive-visuals-05.web.mp4",
-      "vid/automotive-visuals-06.web.mp4",
-      "vid/automotive-visuals-07.web.mp4",
-      "vid/automotive-visuals-08.web.mp4"
-    ]
-  },
-  {
-    "title": "Manufacturing in Motion",
-    "tag": "Industrial",
-    "image": "img/manufacturing-in-motion.webp",
-    "videos": [
-      "vid/manufacturing-in-motion-01.web.mp4",
-      "vid/manufacturing-in-motion-02.web.mp4",
-      "vid/manufacturing-in-motion-03.web.mp4",
-      "vid/manufacturing-in-motion-04.web.mp4",
-      "vid/manufacturing-in-motion-05.web.mp4",
-      "vid/manufacturing-in-motion-06.web.mp4",
-      "vid/manufacturing-in-motion-07.web.mp4",
-      "vid/manufacturing-in-motion-08.web.mp4"
-    ]
-  },
-  {
-    "title": "Real Estate",
-    "tag": "Property",
-    "image": "img/real-estate-cover.webp",
-    "folder": "real-estate.json"
-  }
+ {
+  "title": "Reels",
+  "tag": "Commercial",
+  "image": "img/reels.webp",
+  "videos": [
+   "vid/reels-01.web.mp4",
+   "vid/reels-02.web.mp4",
+   "vid/reels-03.web.mp4",
+   "vid/reels-04.web.mp4",
+   "vid/reels-05.web.mp4",
+   "vid/reels-06.web.mp4",
+   "vid/reels-07.web.mp4",
+   "vid/reels-08.web.mp4",
+   "vid/reels-10.web.mp4",
+   "vid/reels-12.web.mp4",
+   "vid/reels-13.web.mp4"
+  ]
+ },
+ {
+  "title": "Fitness in Motion",
+  "tag": "Gym",
+  "image": "img/fitness-in-motion.webp",
+  "videos": [
+   "vid/fitness-in-motion-01.web.mp4",
+   "vid/fitness-in-motion-02.web.mp4",
+   "vid/fitness-in-motion-03.web.mp4",
+   "vid/fitness-in-motion-04.web.mp4",
+   "vid/fitness-in-motion-05.web.mp4",
+   "vid/fitness-in-motion-06.web.mp4",
+   "vid/fitness-in-motion-07.web.mp4",
+   "vid/fitness-in-motion-08.web.mp4",
+   "vid/fitness-in-motion-09.web.mp4",
+   "vid/fitness-in-motion-10.web.mp4",
+   "vid/fitness-in-motion-11.web.mp4",
+   "vid/fitness-in-motion-12.web.mp4",
+   "vid/fitness-in-motion-13.web.mp4",
+   "vid/fitness-in-motion-14.web.mp4",
+   "vid/fitness-in-motion-15.web.mp4"
+  ]
+ },
+ {
+  "title": "Club Scene",
+  "tag": "Sports",
+  "image": "img/club-scene.webp",
+  "videos": [
+   {
+    "video": "vid/club-scene-01.web.mp4",
+    "label": "باسكت بول النادي الأولمبي"
+   },
+   {
+    "video": "vid/club-scene-02.web.mp4",
+    "label": "كورف بول"
+   },
+   {
+    "video": "vid/club-scene-03.web.mp4",
+    "label": "كورف بول"
+   }
+  ]
+ },
+ {
+  "title": "Al-Ahram Home",
+  "tag": "Product",
+  "image": "img/al-ahram-home.webp",
+  "videos": [
+   "vid/al-ahram-home-01.web.mp4",
+   "vid/al-ahram-home-02.web.mp4",
+   "vid/al-ahram-home-03.web.mp4",
+   "vid/al-ahram-home-04.web.mp4",
+   "vid/al-ahram-home-05.web.mp4",
+   "vid/al-ahram-home-06.web.mp4"
+  ]
+ },
+ {
+  "title": "Automotive Visuals",
+  "tag": "Showroom",
+  "image": "img/automotive-visuals.webp",
+  "videos": [
+   "vid/automotive-visuals-01.web.mp4",
+   "vid/automotive-visuals-02.web.mp4",
+   "vid/automotive-visuals-03.web.mp4",
+   "vid/automotive-visuals-04.web.mp4",
+   "vid/automotive-visuals-05.web.mp4",
+   "vid/automotive-visuals-06.web.mp4",
+   "vid/automotive-visuals-07.web.mp4",
+   "vid/automotive-visuals-08.web.mp4",
+   "vid/automotive-visuals-09.web.mp4",
+   "vid/automotive-visuals-10.web.mp4",
+   "vid/automotive-visuals-11.web.mp4",
+   "vid/automotive-visuals-12.web.mp4",
+   "vid/automotive-visuals-13.web.mp4",
+   "vid/automotive-visuals-14.web.mp4",
+   "vid/automotive-visuals-15.web.mp4",
+   "vid/automotive-visuals-16.web.mp4"
+  ]
+ },
+ {
+  "title": "Manufacturing in Motion",
+  "tag": "Industrial",
+  "image": "img/manufacturing-in-motion.webp",
+  "videos": [
+   "vid/manufacturing-in-motion-01.web.mp4",
+   "vid/manufacturing-in-motion-02.web.mp4",
+   "vid/manufacturing-in-motion-03.web.mp4",
+   "vid/manufacturing-in-motion-04.web.mp4",
+   "vid/manufacturing-in-motion-05.web.mp4",
+   "vid/manufacturing-in-motion-06.web.mp4",
+   "vid/manufacturing-in-motion-07.web.mp4",
+   "vid/manufacturing-in-motion-08.web.mp4"
+  ]
+ },
+ {
+  "title": "Real Estate",
+  "tag": "Property",
+  "image": "img/real-estate-cover.webp",
+  "folder": "real-estate.json"
+ }
 ]
