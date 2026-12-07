@@ -10,5 +10,11 @@
     "tag": "North Coast",
     "poster": "img/re-sahel.webp",
     "video": "vid/realestate-sahel.web.mp4"
+  },
+  {
+    "title": "Sahel 2",
+    "tag": "North Coast",
+    "poster": "img/re-sahel-2.webp",
+    "video": "vid/realestate-sahel-2.web.mp4"
   }
 ]
