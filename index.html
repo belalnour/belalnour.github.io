@@ -108,6 +108,16 @@
   .fnav.fnext{right:8px}
   @media(max-width:700px){.folder .fnav{display:none!important}}
   .fhint{color:#7f8792;font-size:.8rem;text-align:center;padding:0 22px 20px}
+  .fcard.is-image{cursor:zoom-in}
+  .fcard.is-image img{object-fit:contain;background:#0d0f13}
+  .lightbox{position:fixed;inset:0;background:rgba(4,5,8,.97);z-index:80;display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%;max-height:88vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lightbox .lbclose{position:absolute;top:16px;right:20px;color:#fff;font-size:2.2rem;background:none;border:0;cursor:pointer;line-height:1;font-family:inherit}
+  .lightbox .lblink{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:#fff;font-size:.85rem;text-decoration:none;background:rgba(255,255,255,.14);padding:8px 18px;border-radius:999px;display:none}
+  .lightbox.haslink .lblink{display:inline-block}
+  .fopen{color:#c9cfd8;font-size:.8rem;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;margin-left:14px}
+  .fopen:hover{color:#fff}
 
   .about{border-top:1px solid var(--line)}
   .about-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:start}
@@ -284,13 +294,18 @@
   </div>
   <div class="folder" id="folder" role="dialog" aria-label="Real Estate reels">
     <div class="folder-head">
-      <div><b id="ftitle">Real Estate</b><small id="fcount"></small></div>
+      <div><b id="ftitle">Real Estate</b><small id="fcount"></small><a class="fopen" id="flink" href="#" target="_blank" rel="noopener" style="display:none">Behance &nearr;</a></div>
       <button class="fclose" id="fclose" aria-label="Close folder">&times;</button>
     </div>
     <div class="fstrip" id="fstrip"></div>
-    <p class="fhint">Swipe to move between the reels &middot; tap one to play</p>
+    <p class="fhint" id="fhint">Swipe to move between the reels &middot; tap one to play</p>
     <button class="fnav fprev" id="fprev" aria-label="Previous reel">&#8249;</button>
     <button class="fnav fnext" id="fnext" aria-label="Next reel">&#8250;</button>
+  </div>
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image">
+    <button class="lbclose" id="lbclose" aria-label="Close image">&times;</button>
+    <img id="lbimg" alt="">
+    <a class="lblink" id="lblink" href="#" target="_blank" rel="noopener">Open project on Behance &nearr;</a>
   </div>
 </main>
 
@@ -301,70 +316,52 @@
   </div>
 </footer>
 <script>
-// The Video & Reels grid is driven by reels.json so new reels can be added
-// by editing that file on GitHub. The static cards above are the fallback.
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
-  if(!Array.isArray(items)||!items.length) return;
-  var grid=document.querySelector('#video .grid');
-  if(!grid) return;
-  playlists=[];
-  grid.innerHTML=items.map(function(it){
-    var vids=it.videos||(it.video?[it.video]:null);
-    var isFolder=!!it.folder;
-    var cls=vids?'card has-video':(isFolder?'card has-folder':'card');
-    var dv=vids?' data-video="'+esc(vids[0])+'" data-idx="'+playlists.length+'"':'';
-    if(isFolder) dv=' data-folder="'+esc(it.folder)+'" data-title="'+esc(it.title)+'"';
-    if(vids) playlists.push(vids);
-    var href=isFolder?'#video':esc(it.link);
-    var blank=isFolder?'':' target="_blank" rel="noopener"';
-    return '<a class="'+cls+'"'+dv+' href="'+href+'"'+blank+'>'+
-      '<img src="'+esc(it.image)+'" alt="'+esc(it.title)+' by Belal Nour" loading="lazy">'+
-      '<div class="label"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></a>';
-  }).join('');
-  bindVideoCards();
-  bindFolderCards();
-  var c=document.querySelector('#video .count');
-  if(c) c.textContent=items.length+' projects';
-}).catch(function(){});
+function posterFor(v){return String(v).replace(/^vid\//,'img/vp/').replace(/\.web\.mp4$/,'.webp')}
 
-var vmodal=document.getElementById('vmodal'),vplayer=document.getElementById('vplayer'),vcount=document.getElementById('vcount');
-var playlists=[],curList=null,curIdx=0;
-function showVideo(i){
-  curIdx=(i+curList.length)%curList.length;
-  vplayer.src=curList[curIdx];
-  vcount.textContent=(curIdx+1)+' / '+curList.length;
-  vmodal.classList.toggle('multi',curList.length>1);
-  vplayer.play().catch(function(){});
-}
-function closeVideo(){vmodal.classList.remove('open');vplayer.pause();vplayer.removeAttribute('src');vplayer.load()}
-document.getElementById('vprev').addEventListener('click',function(){showVideo(curIdx-1)});
-document.getElementById('vnext').addEventListener('click',function(){showVideo(curIdx+1)});
-function bindVideoCards(){
-  document.querySelectorAll('a[data-video]').forEach(function(a){
-    if(a.dataset.bound) return; a.dataset.bound='1';
-    a.addEventListener('click',function(e){
-      e.preventDefault();
-      curList=a.dataset.idx?playlists[+a.dataset.idx]:[a.dataset.video];
-      showVideo(0);
-      vmodal.classList.add('open');
-    });
-  });
-}
-document.getElementById('vclose').addEventListener('click',closeVideo);
-vmodal.addEventListener('click',function(e){if(e.target===vmodal)closeVideo()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeVideo()});
-bindVideoCards();
-
-// ---- Real Estate folder: reels shown side by side, swipe to move, tap to play ----
-var folder=document.getElementById('folder'),fstrip=document.getElementById('fstrip'),ftitle=document.getElementById('ftitle'),fcount=document.getElementById('fcount');
+var folder=document.getElementById('folder'),fstrip=document.getElementById('fstrip'),ftitle=document.getElementById('ftitle'),fcount=document.getElementById('fcount'),flink=document.getElementById('flink');
+var lightbox=document.getElementById('lightbox'),lbimg=document.getElementById('lbimg'),lblink=document.getElementById('lblink');
 var dragMoved=false;
+
+function closeLightbox(){lightbox.classList.remove('open');lbimg.removeAttribute('src')}
+function openLightbox(src,href){
+  lbimg.src=src;
+  if(href){lblink.href=href;lightbox.classList.add('haslink')}else{lightbox.classList.remove('haslink')}
+  lightbox.classList.add('open');
+}
 function stopAllVideos(){fstrip.querySelectorAll('video').forEach(function(v){v.pause()})}
-function closeFolder(){
-  stopAllVideos();
-  folder.classList.remove('open');
-  document.body.style.overflow='';
-  fstrip.innerHTML='';
+function closeFolder(){stopAllVideos();closeLightbox();folder.classList.remove('open');document.body.style.overflow='';fstrip.innerHTML=''}
+
+function renderFolder(items,title,link){
+  ftitle.textContent=title||'';
+  fcount.textContent=items.length+(items.length===1?' item':' items');
+  if(link){flink.href=link;flink.style.display='inline'}else{flink.style.display='none'}
+  var hint=document.getElementById('fhint');
+  if(hint) hint.textContent=(items.length>1?'Swipe to move between them':'')+(items.length>1?' \u00b7 ':'')+(items[0]&&items[0].image?'tap one to open':'tap one to play');
+  var n=items.length;
+  fstrip.innerHTML=items.map(function(it,i){
+    if(it.image){
+      return '<div class="fcard is-image" data-image="'+esc(it.image)+'" data-href="'+esc(it.href||'')+'">'+
+        '<img src="'+esc(it.image)+'" alt="'+esc(it.title||'')+'" loading="lazy">'+
+        '<div class="flabel"><b>'+esc(it.title||'')+'</b><small>'+esc(it.tag||'')+'</small></div></div>';
+    }
+    var p=it.poster||posterFor(it.video);
+    var num=(i+1<10?'0':'')+(i+1)+' / '+n;
+    return '<div class="fcard" data-src="'+esc(it.video)+'" data-poster="'+esc(p)+'">'+
+      '<img src="'+esc(p)+'" alt="'+esc(it.title||'reel')+'" loading="lazy">'+
+      '<span class="fplay"></span>'+
+      '<div class="flabel"><b>'+esc(it.title||'')+'</b><small>'+num+'</small></div></div>';
+  }).join('');
+  folder.classList.toggle('multi',items.length>1);
+  folder.classList.add('open');
+  document.body.style.overflow='hidden';
+  fstrip.scrollLeft=0;
+  fstrip.classList.remove('fits');
+  setTimeout(function(){if(fstrip.scrollWidth<=fstrip.clientWidth+2)fstrip.classList.add('fits')},0);
+  bindStripCards();
+}
+function openFolderJson(file,title,link){
+  fetch(file,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){renderFolder(Array.isArray(items)?items:[],title,link)}).catch(function(){});
 }
 function playCard(card){
   if(card.dataset.playing) return;
@@ -382,44 +379,28 @@ function playCard(card){
 function bindStripCards(){
   fstrip.querySelectorAll('.fcard').forEach(function(c){
     if(c.dataset.bound) return;c.dataset.bound='1';
-    c.addEventListener('click',function(){if(dragMoved){dragMoved=false;return}playCard(c)});
+    c.addEventListener('click',function(){
+      if(dragMoved){dragMoved=false;return}
+      if(c.dataset.image){openLightbox(c.dataset.image,c.dataset.href);return}
+      playCard(c);
+    });
   });
 }
-function openFolder(file,title){
-  fetch(file,{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
-    items=Array.isArray(items)?items:[];
-    ftitle.textContent=title||'Real Estate';
-    fcount.textContent=items.length+(items.length===1?' reel':' reels');
-    fstrip.innerHTML=items.map(function(it){
-      return '<div class="fcard" data-src="'+esc(it.video)+'" data-poster="'+esc(it.poster)+'">'+
-        '<img src="'+esc(it.poster)+'" alt="'+esc(it.title)+' reel" loading="lazy">'+
-        '<span class="fplay"></span>'+
-        '<div class="flabel"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></div>';
-    }).join('');
-    folder.classList.toggle('multi',items.length>1);
-    fstrip.classList.remove('fits');
-    setTimeout(function(){if(fstrip.scrollWidth<=fstrip.clientWidth+2)fstrip.classList.add('fits')},0);
-    folder.classList.add('open');
-    document.body.style.overflow='hidden';
-    fstrip.scrollLeft=0;
-    bindStripCards();
-  }).catch(function(){});
-}
-function bindFolderCards(){
-  document.querySelectorAll('[data-folder]').forEach(function(a){
-    if(a.dataset.fbound) return;a.dataset.fbound='1';
-    a.addEventListener('click',function(e){e.preventDefault();openFolder(a.dataset.folder,a.dataset.title)});
-  });
-}
-document.getElementById('fclose').addEventListener('click',closeFolder);
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&folder.classList.contains('open'))closeFolder()});
-document.getElementById('fprev').addEventListener('click',function(){stepStrip(-1)});
-document.getElementById('fnext').addEventListener('click',function(){stepStrip(1)});
 function stepStrip(dir){
   var card=fstrip.querySelector('.fcard');
   var step=card?card.getBoundingClientRect().width+16:fstrip.clientWidth*0.8;
   fstrip.scrollBy({left:dir*step,behavior:'smooth'});
 }
+document.getElementById('fclose').addEventListener('click',closeFolder);
+document.getElementById('lbclose').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',function(e){if(e.target===lightbox)closeLightbox()});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape') return;
+  if(lightbox.classList.contains('open')){closeLightbox();return}
+  if(folder.classList.contains('open')){closeFolder()}
+});
+document.getElementById('fprev').addEventListener('click',function(){stepStrip(-1)});
+document.getElementById('fnext').addEventListener('click',function(){stepStrip(1)});
 (function(){
   var down=false,startX=0,startScroll=0;
   fstrip.addEventListener('pointerdown',function(e){
@@ -437,7 +418,68 @@ function stepStrip(dir){
   window.addEventListener('pointerup',function(){down=false;fstrip.classList.remove('dragging')});
   window.addEventListener('pointercancel',function(){down=false;fstrip.classList.remove('dragging')});
 })();
-bindFolderCards();
+
+// Video & Reels: every project opens as a folder of its reels
+fetch('reels.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
+  if(!Array.isArray(items)||!items.length) return;
+  var grid=document.querySelector('#video .grid');
+  if(!grid) return;
+  grid.innerHTML=items.map(function(it){
+    var vids=it.videos||(it.video?[it.video]:null);
+    var isFolder=!!it.folder;
+    var cls=vids?'card has-folder':(isFolder?'card has-folder':'card');
+    var dv='';
+    if(vids) dv=' data-videos="'+esc(vids.join('|'))+'" data-title="'+esc(it.title)+'" data-link="'+esc(it.link||'')+'"';
+    if(isFolder) dv=' data-folder="'+esc(it.folder)+'" data-title="'+esc(it.title)+'"';
+    return '<a class="'+cls+'"'+dv+' href="#video">'+
+      '<img src="'+esc(it.image)+'" alt="'+esc(it.title)+' by Belal Nour" loading="lazy">'+
+      '<div class="label"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></a>';
+  }).join('');
+  bindVideoCards();
+  var c=document.querySelector('#video .count');
+  if(c) c.textContent=items.length+' projects';
+}).catch(function(){});
+
+function bindVideoCards(){
+  document.querySelectorAll('#video [data-videos]').forEach(function(a){
+    if(a.dataset.vbound) return;a.dataset.vbound='1';
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var vids=a.dataset.videos.split('|');
+      renderFolder(vids.map(function(v){return {video:v,title:a.dataset.title,tag:''}}),a.dataset.title,a.dataset.link);
+    });
+  });
+  document.querySelectorAll('#video [data-folder]').forEach(function(a){
+    if(a.dataset.fbound) return;a.dataset.fbound='1';
+    a.addEventListener('click',function(e){e.preventDefault();openFolderJson(a.dataset.folder,a.dataset.title)});
+  });
+}
+
+// Design & Packaging: every project opens as a folder holding its image
+fetch('design.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(items){
+  if(!Array.isArray(items)||!items.length) return;
+  var grid=document.querySelector('#design .grid');
+  if(!grid) return;
+  grid.innerHTML=items.map(function(it){
+    return '<a class="card has-folder" data-design="'+esc(it.image)+'" data-title="'+esc(it.title)+'" data-link="'+esc(it.link||'')+'" href="#design">'+
+      '<img src="'+esc(it.image)+'" alt="'+esc(it.title)+' by Belal Nour" loading="lazy">'+
+      '<div class="label"><b>'+esc(it.title)+'</b><small>'+esc(it.tag||'')+'</small></div></a>';
+  }).join('');
+  bindDesignCards();
+  var c=document.querySelector('#design .count');
+  if(c) c.textContent=items.length+' projects';
+}).catch(function(){});
+
+function bindDesignCards(){
+  document.querySelectorAll('[data-design]').forEach(function(a){
+    if(a.dataset.dbound) return;a.dataset.dbound='1';
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      renderFolder([{image:a.dataset.design,title:a.dataset.title,href:a.dataset.link}],a.dataset.title,a.dataset.link);
+    });
+  });
+}
+
 </script>
 </body>
 </html>
