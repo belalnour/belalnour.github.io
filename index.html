@@ -105,8 +105,10 @@
   .brand svg{width:22px;height:22px;flex:none;color:var(--accent)}
   .brand .bn span{color:var(--accent)}
   .nav-links{display:flex;gap:4px;list-style:none}
-  .nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--muted);transition:color .2s var(--ease)}
-  .nav-links a:hover{color:var(--paper)}
+  .nav-links a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;text-decoration:none;color:var(--muted);font-size:.9375rem;font-weight:600;letter-spacing:.1em;transition:color .25s var(--ease),background .25s var(--ease),text-shadow .25s var(--ease),box-shadow .25s var(--ease)}
+  .nav-links a::after{content:"";position:absolute;left:16px;right:16px;bottom:7px;height:2px;border-radius:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);transform:scaleX(0);transition:transform .3s var(--ease)}
+  .nav-links a:hover,.nav-links a:focus-visible{color:#fff;background:rgba(255,79,31,.1);box-shadow:inset 0 0 0 1px rgba(255,79,31,.35),0 0 22px rgba(255,79,31,.18);text-shadow:0 0 12px rgba(255,140,80,.85),0 0 2px rgba(255,255,255,.6)}
+  .nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1)}
   .nav-links a.active{color:var(--paper)}
   .nav-links a.active::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px}
   @media (max-width:767px){
@@ -115,7 +117,8 @@
     .nav-links{order:3;width:calc(100% + 2 * var(--gutter));margin:0 calc(-1 * var(--gutter));padding:0 calc(var(--gutter) - 12px);overflow-x:auto;scrollbar-width:none;border-top:1px solid var(--line)}
     .nav-links::-webkit-scrollbar{display:none}
     .nav-links{justify-content:space-between}
-    .nav-links a{white-space:nowrap;padding:0 6px}
+    .nav-links a{white-space:nowrap;padding:0 8px;font-size:.8125rem;letter-spacing:.06em}
+    .nav-links a::after{left:8px;right:8px}
     :root{--nav-h:96px}
   }
   .status{display:inline-flex;align-items:center;gap:8px;color:var(--paper-2)}
@@ -779,7 +782,7 @@
             <h3 class="edu-kick mono"><i aria-hidden="true"></i>Gear</h3>
             <ul>
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>iPhone 15 Pro Max</b><small>Professional 4K, top quality</small></span></li>
-              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="6" rx="1"/><path d="M12 8.5v4"/><circle cx="12" cy="14.5" r="2"/><path d="M12 16.5V21M8.5 21h7"/></svg><span><b>DJI Osmo gimbal</b><small>Plus a pro mobile video rig</small></span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="6" rx="1"/><path d="M12 8.5v4"/><circle cx="12" cy="14.5" r="2"/><path d="M12 16.5V21M8.5 21h7"/></svg><span><b>DJI Osmo gimbal</b><small>Smooth cinematic shots</small></span></li>
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><span><b>External lighting</b><small>Light shaped on location</small></span></li>
               <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span><b>Pro microphones</b><small>Hollyland</small></span></li>
             </ul>
