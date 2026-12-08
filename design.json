@@ -24,7 +24,10 @@
   "tag": "Packaging",
   "image": "img/milkana.webp",
   "images": [
-   "img/milkana/01.webp"
+   "img/milkana/01.webp",
+   "img/milkana/02.png",
+   "img/milkana/03.webp",
+   "img/milkana/04.webp"
   ],
   "cover": "img/milkana.webp",
   "group": "packaging"
