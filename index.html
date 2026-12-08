@@ -355,6 +355,31 @@
   .fact{padding:var(--s2) var(--s2) 0 0}
   .fact + .fact{padding-left:var(--s2);border-left:1px solid var(--line)}
   .fact span{display:block;margin-top:8px;color:var(--muted);font-size:var(--t-sm)}
+  /* behind the scenes */
+  .bts-grid{display:grid;grid-template-columns:1fr;gap:var(--s6);align-items:start}
+  @media (min-width:900px){.bts-grid{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:var(--s8)}}
+  .bts-media{position:relative;margin:0;aspect-ratio:9/16;max-height:640px;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  @media (max-width:899px){.bts-media{max-width:360px;width:100%;margin-inline:auto}}
+  .bts-media img,.bts-media video{display:block;width:100%;height:100%;object-fit:cover}
+  .bts-media::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 40%);pointer-events:none}
+  .bts-media figcaption{position:absolute;left:16px;bottom:16px;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:var(--paper);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  .bts-media figcaption .dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;box-shadow:0 0 0 4px rgba(255,59,48,.25)}
+  .bts-steps{display:grid;grid-template-columns:1fr;gap:var(--s2);margin:0;padding:0;list-style:none}
+  @media (min-width:640px){.bts-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .bts-step{position:relative;display:flex;gap:16px;align-items:flex-start;padding:22px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.012) 60%);border:1px solid rgba(255,255,255,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .45s var(--ease),border-color .45s var(--ease)}
+  .bts-step:hover{transform:translateY(-4px);border-color:rgba(212,175,95,.45)}
+  .bts-ico{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#e8c97a,#b8893a);color:#1a1307;box-shadow:0 10px 22px -10px rgba(212,175,95,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+  .bts-ico svg{width:24px;height:24px}
+  .bts-n{font-size:.7rem;letter-spacing:.14em;color:#e8c97a}
+  .bts-step b{display:block;margin-top:4px;font-family:var(--f-body);font-weight:700;text-transform:uppercase;font-size:1.0625rem;letter-spacing:.12em;line-height:1.2}
+  .bts-step p{margin-top:8px;color:var(--paper-2);font-size:var(--t-sm);line-height:1.55}
+  .bts-gear{margin-top:var(--s6)}
+  .bts-gear ul{display:grid;grid-template-columns:1fr;gap:10px;margin:var(--s3) 0 0;padding:0;list-style:none}
+  @media (min-width:640px){.bts-gear ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .bts-gear li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+  .bts-gear li svg{flex:none;width:26px;height:26px;color:#e8c97a}
+  .bts-gear li b{display:block;font-weight:700;color:var(--paper);font-size:1rem}
+  .bts-gear li small{display:block;margin-top:2px;color:var(--muted);font-size:var(--t-sm)}
   .edu{margin-top:var(--s6)}
   .edu-kick{display:flex;align-items:center;gap:10px;font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
   .edu-kick i{width:22px;height:2px;background:var(--accent)}
@@ -719,11 +744,46 @@
     </div>
   </section>
 
+  <section id="bts" class="bts" aria-labelledby="bts-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="sec-index mono"><b>02</b><span>Behind the scenes</span></div>
+          <h2 id="bts-title">How I shoot</h2>
+          <p>I don't just edit what I'm handed. I plan the shot, find the light, move the camera and cut the final piece myself — one person from idea to final frame.</p>
+        </div>
+      </div>
+      <div class="bts-grid">
+        <figure class="bts-media reveal">
+          <img src="img/belal-filming.jpg" alt="Belal Nour filming on set" loading="lazy" decoding="async">
+          <figcaption class="mono"><span class="dot" aria-hidden="true"></span>On set</figcaption>
+        </figure>
+        <div class="bts-body">
+          <ol class="bts-steps">
+            <li class="bts-step reveal"><span class="bts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M9 10h6M9 14h6M9 18h3"/></svg></span><div><span class="bts-n mono">01</span><b>Plan</b><p>Shot list, angles and the opening hook are planned before the camera rolls.</p></div></li>
+            <li class="bts-step reveal" style="--d:.06s"><span class="bts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.4l1.6-2h7l1.6 2h2.4A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><span class="bts-n mono">02</span><b>Shoot</b><p>Every shot captured in high-quality 4K.</p></div></li>
+            <li class="bts-step reveal" style="--d:.12s"><span class="bts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5 20 17M8 16.5 20 7"/></svg></span><div><span class="bts-n mono">03</span><b>Edit</b><p>Cuts timed to the beat, colour grading, motion text and sound design.</p></div></li>
+            <li class="bts-step reveal" style="--d:.18s"><span class="bts-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/></svg></span><div><span class="bts-n mono">04</span><b>Deliver</b><p>9:16 masters ready for Reels and TikTok, plus short cut-downs.</p></div></li>
+          </ol>
+          <div class="bts-gear reveal">
+            <h3 class="edu-kick mono"><i aria-hidden="true"></i>Gear</h3>
+            <ul>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span><b>iPhone 15 Pro Max</b><small>Professional 4K, top quality</small></span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="6" rx="1"/><path d="M12 8.5v4"/><circle cx="12" cy="14.5" r="2"/><path d="M12 16.5V21M8.5 21h7"/></svg><span><b>DJI Osmo gimbal</b><small>Plus a pro mobile video rig</small></span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><span><b>External lighting</b><small>Light shaped on location</small></span></li>
+              <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span><b>Pro microphones</b><small>Clean voice &amp; interviews</small></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="packaging" aria-labelledby="packaging-title">
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-index mono"><b>02</b><span>Core craft</span></div>
+          <div class="sec-index mono"><b>03</b><span>Core craft</span></div>
           <h2 id="packaging-title">Packaging &amp; Print</h2>
           <p>Packaging systems, labels and product branding.</p>
         </div>
@@ -737,7 +797,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-index mono"><b>03</b><span>Identity &amp; social</span></div>
+          <div class="sec-index mono"><b>04</b><span>Identity &amp; social</span></div>
           <h2 id="design-title">Design</h2>
           <p>Identity and social media design.</p>
         </div>
@@ -751,7 +811,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-index mono"><b>04</b><span>What I do</span></div>
+          <div class="sec-index mono"><b>05</b><span>What I do</span></div>
           <h2 id="services-title">Services</h2>
           <p>Three things you can hire me for.</p>
         </div>
@@ -786,7 +846,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-index mono"><b>05</b><span>The designer</span></div>
+          <div class="sec-index mono"><b>06</b><span>The designer</span></div>
           <h2 id="about-title">About</h2>
         </div>
       </div>
@@ -820,7 +880,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <div>
-          <div class="sec-index mono"><b>06</b><span>Contact</span></div>
+          <div class="sec-index mono"><b>07</b><span>Contact</span></div>
         </div>
       </div>
       <h2 id="contact-title" class="reveal">Let's work <span>together</span></h2>
