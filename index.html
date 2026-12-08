@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Belal Nour — Graphic &amp; Packaging Designer and Visual Creator</title>
+<title>Belal Nour — Graphic &amp; Packaging Designer &amp; Visual Creator</title>
 <meta name="description" content="Belal Nour is a graphic designer, packaging designer and reels creator based in Alexandria, Egypt. Packaging, logos, social media and short-form video.">
 <meta name="theme-color" content="#0f0d0b">
 <link rel="canonical" href="https://belalnour.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Belal Nour">
 <meta property="og:url" content="https://belalnour.github.io/">
-<meta property="og:title" content="Belal Nour — Graphic &amp; Packaging Designer and Visual Creator">
-<meta property="og:description" content="Graphic &amp; Packaging Designer and Visual Creator based in Alexandria, Egypt. Packaging, brand identity, social media and short-form video.">
+<meta property="og:title" content="Belal Nour — Graphic &amp; Packaging Designer &amp; Visual Creator">
+<meta property="og:description" content="Graphic &amp; Packaging Designer &amp; Visual Creator based in Alexandria, Egypt. Packaging, brand identity, social media and short-form video.">
 <meta property="og:image" content="https://belalnour.github.io/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Belal Nour — packaging design and reels">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Belal Nour — Graphic &amp; Packaging Designer and Visual Creator">
-<meta name="twitter:description" content="Graphic &amp; Packaging Designer and Visual Creator based in Alexandria, Egypt. Packaging, brand identity, social media and short-form video.">
+<meta name="twitter:title" content="Belal Nour — Graphic &amp; Packaging Designer &amp; Visual Creator">
+<meta name="twitter:description" content="Graphic &amp; Packaging Designer &amp; Visual Creator based in Alexandria, Egypt. Packaging, brand identity, social media and short-form video.">
 <meta name="twitter:image" content="https://belalnour.github.io/img/og-cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -204,6 +204,13 @@
 
   /* ---------- REELS ---------- */
   .reel-rail{position:relative}
+  .reels.edge-scroll{scroll-snap-type:none}
+  .rail-arrow{position:absolute;top:calc(50% - 8px);z-index:5;width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;background:rgba(14,12,10,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line-2);color:var(--paper);cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:opacity .3s var(--ease),background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease)}
+  .rail-arrow svg{width:20px;height:20px}
+  .rail-arrow:hover{background:var(--accent);border-color:var(--accent);color:#111;transform:scale(1.06)}
+  .rail-arrow.prev{left:6px}.rail-arrow.next{right:6px}
+  .rail-arrow[hidden]{display:grid;opacity:0;pointer-events:none}
+  @media (max-width:767px){.rail-arrow{width:42px;height:42px;margin-top:-21px}}
   .reels{--bleed:max(var(--gutter),calc((100vw - var(--wrap)) / 2 + var(--gutter)));display:grid;grid-auto-flow:column;grid-auto-columns:clamp(220px,62vw,300px);gap:var(--s2);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--bleed);padding:var(--s1) var(--bleed) var(--s3);margin:0 calc(-1 * var(--bleed));scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
   .reels::-webkit-scrollbar{height:6px}
   .reels::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:99px}
@@ -611,7 +618,7 @@
     </div>
     <div class="wrap hero-grid">
       <div>
-        <p class="slogan rise" style="--d:.3s">Graphic &amp; Packaging Designer and Visual Creator</p>
+        <p class="slogan rise" style="--d:.3s">Graphic &amp; Packaging Designer <span>&amp; Visual Creator</span></p>
         <p class="skills rise" style="--d:.32s">Branding · Packaging · Social Media Design · Mobile Videography · Video Editing</p>
         <p class="sub rise" style="--d:.38s">I create visual identities, design product packaging, and produce engaging video content for brands. From idea and filming to editing and final cut, I handle every stage myself.</p>
         <div class="cta rise" style="--d:.46s">
@@ -657,6 +664,8 @@
         </div>
       </div>
       <div class="reel-rail">
+        <button class="rail-arrow prev" type="button" id="railArrowPrev" aria-label="Previous projects" hidden><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+        <button class="rail-arrow next" type="button" id="railArrowNext" aria-label="Next projects"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
         <div class="reels grid" id="reels" role="list">
           <a class="reel has-folder" data-folder="real-estate.json" data-title="Real Estate" href="#video" role="listitem">
             <div class="media"><img src="img/real-estate-cover-f4f6bbf.webp" alt="Real Estate — property reels by Belal Nour in Alexandria and the North Coast" loading="lazy"></div>
@@ -1171,6 +1180,38 @@ function railStep(dir){
 var rp=document.getElementById('railPrev'),rn=document.getElementById('railNext');
 if(rp) rp.addEventListener('click',function(){railStep(-1)});
 if(rn) rn.addEventListener('click',function(){railStep(1)});
+(function(){
+  var ap=document.getElementById('railArrowPrev'),an=document.getElementById('railArrowNext'),wrap=rail.parentNode;
+  function maxL(){return rail.scrollWidth-rail.clientWidth}
+  function sync(){ap.hidden=rail.scrollLeft<8;an.hidden=rail.scrollLeft>maxL()-8}
+  rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);setTimeout(sync,600);
+  function cardW(){var c=rail.querySelector('.reel');return c?c.getBoundingClientRect().width+16:300}
+  ap.addEventListener('click',function(){pause(6000);railStep(-1)});
+  an.addEventListener('click',function(){pause(6000);railStep(1)});
+  /* auto-advance one card every few seconds, loop back at the end */
+  var hold=0,hover=false,inView=false;
+  function pause(ms){hold=Date.now()+ms}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(e){inView=e[0].isIntersecting},{threshold:.4}).observe(rail)}else inView=true;
+  if(!reduceMotion) setInterval(function(){
+    if(hover||!inView||document.hidden||Date.now()<hold||document.querySelector('.folder.open')) return;
+    if(rail.scrollLeft>maxL()-8) rail.scrollTo({left:0,behavior:'smooth'});
+    else rail.scrollBy({left:cardW(),behavior:'smooth'});
+  },3200);
+  ['pointerdown','touchstart','wheel','keydown','focusin'].forEach(function(ev){rail.addEventListener(ev,function(){pause(8000)},{passive:true})});
+  /* mouse near an edge glides the strip that way */
+  if(finePointer){
+    var dir=0,raf=0;
+    function loop(){if(!dir){raf=0;rail.classList.remove('edge-scroll');return}rail.scrollLeft+=dir;raf=requestAnimationFrame(loop)}
+    wrap.addEventListener('pointermove',function(e){
+      hover=true;var r=wrap.getBoundingClientRect(),x=e.clientX-r.left,z=Math.min(160,r.width*.15),d=0;
+      if(e.target.closest&&e.target.closest('.rail-arrow')) d=0;
+      else if(x>r.width-z) d=Math.ceil(10*(x-(r.width-z))/z);
+      else if(x<z) d=-Math.ceil(10*(z-x)/z);
+      dir=d;if(d){rail.classList.add('edge-scroll');if(!raf)raf=requestAnimationFrame(loop)}
+    });
+    wrap.addEventListener('pointerleave',function(){hover=false;dir=0;pause(2500)});
+  }
+})();
 
 function bindPreview(card,src){
   if(!finePointer||reduceMotion||!src) return;

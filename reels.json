@@ -55,11 +55,11 @@
  {
   "title": "Promo Ads",
   "tag": "Offers",
-  "image": "img/promo-ads.webp",
+  "image": "img/promo-ads-card.webp",
   "videos": [
    "vid/promo-ads-01.web.mp4"
   ],
-  "poster": "img/vp/promo-ads-01.webp",
+  "poster": "img/vp/promo-ads-01-cover.webp",
   "role": "Offer reels · Filming · Editing"
  },
  {
