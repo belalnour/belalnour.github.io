@@ -47,23 +47,6 @@
   "group": "packaging"
  },
  {
-  "title": "Pizza Rema",
-  "tag": "Branding",
-  "image": "img/pizza-rema.webp",
-  "images": [
-   "img/pizza-rema/01.webp",
-   "img/pizza-rema/02.webp",
-   "img/pizza-rema/03.webp",
-   "img/pizza-rema/04.webp",
-   "img/pizza-rema/05.webp",
-   "img/pizza-rema/06.webp",
-   "img/pizza-rema/07.webp",
-   "img/pizza-rema/08.webp"
-  ],
-  "cover": "img/pizza-rema.webp",
-  "group": "packaging"
- },
- {
   "title": "Metro & Khair Zaman",
   "tag": "Branding",
   "image": "img/metro-khairzaman.webp",
@@ -130,6 +113,23 @@
    "img/bayan-el-remal/06.webp"
   ],
   "cover": "img/bayan-el-remal.webp",
+  "group": "design"
+ },
+ {
+  "title": "Pizza Rema",
+  "tag": "Branding",
+  "image": "img/pizza-rema.webp",
+  "images": [
+   "img/pizza-rema/01.webp",
+   "img/pizza-rema/02.webp",
+   "img/pizza-rema/03.webp",
+   "img/pizza-rema/04.webp",
+   "img/pizza-rema/05.webp",
+   "img/pizza-rema/06.webp",
+   "img/pizza-rema/07.webp",
+   "img/pizza-rema/08.webp"
+  ],
+  "cover": "img/pizza-rema.webp",
   "group": "design"
  }
 ]
