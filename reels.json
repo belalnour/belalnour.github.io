@@ -1,31 +1,32 @@
 [
  {
-  "title": "Event Coverage",
-  "tag": "Events",
-  "image": "img/reels-1c016e7.webp",
+  "title": "Automotive Visuals",
+  "tag": "Showroom",
+  "image": "img/automotive-visuals.webp",
   "videos": [
-   "vid/reels-01.web.mp4",
-   "vid/reels-02.web.mp4",
-   "vid/reels-05.web.mp4",
-   "vid/reels-06.web.mp4",
-   "vid/reels-07.web.mp4",
-   "vid/reels-08.web.mp4"
-  ]
- },
- {
-  "title": "Manufacturing in Motion",
-  "tag": "Industrial",
-  "image": "img/manufacturing-in-motion-5a654ea.webp",
-  "videos": [
-   "vid/manufacturing-in-motion-01.web.mp4",
-   "vid/manufacturing-in-motion-02.web.mp4",
-   "vid/manufacturing-in-motion-03.web.mp4",
-   "vid/manufacturing-in-motion-04.web.mp4",
-   "vid/manufacturing-in-motion-05.web.mp4",
-   "vid/manufacturing-in-motion-06.web.mp4",
-   "vid/manufacturing-in-motion-07.web.mp4",
-   "vid/manufacturing-in-motion-08.web.mp4"
-  ]
+   "vid/automotive-visuals-01.web.mp4",
+   {
+    "video": "vid/automotive-visuals-07.web.mp4",
+    "poster": "img/vp/automotive-visuals-07.webp",
+    "views": "56K"
+   },
+   "vid/automotive-visuals-02.web.mp4",
+   "vid/automotive-visuals-03.web.mp4",
+   "vid/automotive-visuals-04.web.mp4",
+   "vid/automotive-visuals-05.web.mp4",
+   "vid/automotive-visuals-06.web.mp4",
+   "vid/automotive-visuals-08.web.mp4",
+   "vid/automotive-visuals-09.web.mp4",
+   "vid/automotive-visuals-10.web.mp4",
+   "vid/automotive-visuals-11.web.mp4",
+   "vid/automotive-visuals-12.web.mp4",
+   "vid/automotive-visuals-13.web.mp4",
+   "vid/automotive-visuals-14.web.mp4",
+   "vid/automotive-visuals-15.web.mp4",
+   "vid/automotive-visuals-16.web.mp4"
+  ],
+  "role": "Filming · Editing",
+  "views": "56K"
  },
  {
   "title": "Fitness in Motion",
@@ -47,7 +48,58 @@
    "vid/fitness-in-motion-13.web.mp4",
    "vid/fitness-in-motion-14.web.mp4",
    "vid/fitness-in-motion-15.web.mp4"
-  ]
+  ],
+  "role": "Concept · Filming · Editing",
+  "views": "49.7K"
+ },
+ {
+  "title": "Promo Ads",
+  "tag": "Offers",
+  "image": "img/promo-ads.webp",
+  "videos": [
+   "vid/promo-ads-01.web.mp4"
+  ],
+  "poster": "img/vp/promo-ads-01.webp",
+  "role": "Offer reels · Filming · Editing"
+ },
+ {
+  "title": "Manufacturing in Motion",
+  "tag": "Industrial",
+  "image": "img/manufacturing-in-motion-5a654ea.webp",
+  "videos": [
+   "vid/manufacturing-in-motion-01.web.mp4",
+   {
+    "video": "vid/manufacturing-in-motion-02.web.mp4",
+    "poster": "img/vp/manufacturing-in-motion-02.webp",
+    "views": "43K"
+   },
+   "vid/manufacturing-in-motion-03.web.mp4",
+   "vid/manufacturing-in-motion-04.web.mp4",
+   "vid/manufacturing-in-motion-05.web.mp4",
+   "vid/manufacturing-in-motion-06.web.mp4",
+   "vid/manufacturing-in-motion-07.web.mp4",
+   "vid/manufacturing-in-motion-08.web.mp4"
+  ],
+  "poster": "img/manufacturing-cover-9x16.jpg",
+  "role": "Filming · Editing",
+  "views": "43K"
+ },
+ {
+  "title": "Al-Ahram Home",
+  "tag": "Product",
+  "image": "img/al-ahram-home.webp",
+  "videos": [
+   "vid/al-ahram-home-01.web.mp4",
+   "vid/al-ahram-home-02.web.mp4",
+   "vid/al-ahram-home-03.web.mp4",
+   "vid/al-ahram-home-04.web.mp4",
+   "vid/al-ahram-home-05.web.mp4",
+   "vid/al-ahram-home-06.web.mp4"
+  ],
+  "poster": "img/al-ahram-home.webp",
+  "posterFit": "contain",
+  "posterBg": "#c8243f",
+  "role": "Concept · Filming · Editing"
  },
  {
   "title": "Club Scene",
@@ -66,43 +118,31 @@
     "video": "vid/club-scene-03.web.mp4",
     "label": "Korfball"
    }
-  ]
+  ],
+  "poster": "img/vp/club-scene-03.webp",
+  "role": "Match filming · Editing"
  },
  {
-  "title": "Al-Ahram Home",
-  "tag": "Product",
-  "image": "img/al-ahram-home.webp",
-  "videos": [
-   "vid/al-ahram-home-01.web.mp4",
-   "vid/al-ahram-home-02.web.mp4",
-   "vid/al-ahram-home-03.web.mp4",
-   "vid/al-ahram-home-04.web.mp4",
-   "vid/al-ahram-home-05.web.mp4",
-   "vid/al-ahram-home-06.web.mp4"
-  ]
+  "title": "Real Estate",
+  "tag": "Property",
+  "image": "img/real-estate-cover-f4f6bbf.webp",
+  "folder": "real-estate.json",
+  "role": "Filming · Editing"
  },
  {
-  "title": "Automotive Visuals",
-  "tag": "Showroom",
-  "image": "img/automotive-visuals.webp",
+  "title": "Event Coverage",
+  "tag": "Events",
+  "image": "img/reels-1c016e7.webp",
   "videos": [
-   "vid/automotive-visuals-01.web.mp4",
-   "vid/automotive-visuals-02.web.mp4",
-   "vid/automotive-visuals-03.web.mp4",
-   "vid/automotive-visuals-04.web.mp4",
-   "vid/automotive-visuals-05.web.mp4",
-   "vid/automotive-visuals-06.web.mp4",
-   "vid/automotive-visuals-07.web.mp4",
-   "vid/automotive-visuals-08.web.mp4",
-   "vid/automotive-visuals-09.web.mp4",
-   "vid/automotive-visuals-10.web.mp4",
-   "vid/automotive-visuals-11.web.mp4",
-   "vid/automotive-visuals-12.web.mp4",
-   "vid/automotive-visuals-13.web.mp4",
-   "vid/automotive-visuals-14.web.mp4",
-   "vid/automotive-visuals-15.web.mp4",
-   "vid/automotive-visuals-16.web.mp4"
-  ]
+   "vid/reels-01.web.mp4",
+   "vid/reels-02.web.mp4",
+   "vid/reels-05.web.mp4",
+   "vid/reels-06.web.mp4",
+   "vid/reels-07.web.mp4",
+   "vid/reels-08.web.mp4"
+  ],
+  "poster": "img/vp/reels-06.webp",
+  "role": "Filming · Editing"
  },
  {
   "title": "Teaching Platforms",
@@ -110,12 +150,7 @@
   "image": "img/teaching-platforms.webp",
   "videos": [
    "vid/teaching-platforms-01.web.mp4"
-  ]
- },
- {
-  "title": "Real Estate",
-  "tag": "Property",
-  "image": "img/real-estate-cover-f4f6bbf.webp",
-  "folder": "real-estate.json"
+  ],
+  "role": "Editing"
  }
 ]

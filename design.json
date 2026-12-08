@@ -1,23 +1,24 @@
 [
  {
-  "title": "Packaging & Print",
+  "title": "Doctorz Manufacturing",
   "tag": "Packaging",
   "image": "img/packaging-print.webp",
   "images": [
-   "img/packaging-print/01.webp",
-   "img/packaging-print/02.webp",
-   "img/packaging-print/03.webp",
-   "img/packaging-print/04.webp",
-   "img/packaging-print/05.webp",
-   "img/packaging-print/06.webp",
-   "img/packaging-print/07.webp",
-   "img/packaging-print/08.webp",
-   "img/packaging-print/09.webp",
-   "img/packaging-print/10.webp",
-   "img/packaging-print/11.webp"
+   "img/packaging-print/01.jpg",
+   "img/packaging-print/02.jpg",
+   "img/packaging-print/03.jpg",
+   "img/packaging-print/04.jpg",
+   "img/packaging-print/05.jpg",
+   "img/packaging-print/06.jpg",
+   "img/packaging-print/07.jpg",
+   "img/packaging-print/08.jpg",
+   "img/packaging-print/09.jpg",
+   "img/packaging-print/10.jpg",
+   "img/packaging-print/11.jpg"
   ],
   "cover": "img/packaging-print.webp",
-  "group": "packaging"
+  "group": "packaging",
+  "role": "Labels · Packaging · Print-ready files"
  },
  {
   "title": "Milkana",
@@ -30,21 +31,23 @@
    "img/milkana/04.webp"
   ],
   "cover": "img/milkana.webp",
-  "group": "packaging"
+  "group": "packaging",
+  "role": "Packaging design"
  },
  {
   "title": "Sarai Market",
   "tag": "Products",
   "image": "img/sarai-market-products.webp",
   "images": [
-   "img/sarai-market/01.webp",
-   "img/sarai-market/02.webp",
-   "img/sarai-market/03.webp",
-   "img/sarai-market/04.webp",
+   "img/sarai-market/01.png",
+   "img/sarai-market/02.jpg",
+   "img/sarai-market/03.png",
+   "img/sarai-market/04.png",
    "img/sarai-market/05.webp"
   ],
   "cover": "img/sarai-market-products.webp",
-  "group": "packaging"
+  "group": "packaging",
+  "role": "Product packaging"
  },
  {
   "title": "Metro & Khair Zaman",
@@ -63,7 +66,8 @@
    "img/metro-khairzaman/10.webp"
   ],
   "cover": "img/metro-khairzaman.webp",
-  "group": "packaging"
+  "group": "packaging",
+  "role": "Branding · Packaging"
  },
  {
   "title": "Joud",
@@ -74,31 +78,52 @@
    "img/joud/02.webp"
   ],
   "cover": "img/joud.webp",
-  "group": "packaging"
+  "group": "packaging",
+  "role": "Packaging design"
  },
  {
   "title": "Social Media",
   "tag": "Campaigns",
   "image": "img/social-media.webp",
   "images": [
-   "img/social-media/01.webp",
-   "img/social-media/02.webp",
-   "img/social-media/03.webp",
-   "img/social-media/04.webp",
-   "img/social-media/05.webp"
+   "img/social-media/01.png",
+   "img/social-media/02.png",
+   "img/social-media/03.png",
+   "img/social-media/04.png",
+   "img/social-media/05.png"
   ],
   "cover": "img/social-media.webp",
-  "group": "design"
+  "group": "design",
+  "role": "Campaign design"
  },
  {
-  "title": "Logos",
+  "title": "Pizza Rema",
+  "tag": "Branding",
+  "image": "img/pizza-rema.webp",
+  "images": [
+   "img/pizza-rema/01.png",
+   "img/pizza-rema/02.png",
+   "img/pizza-rema/03.png",
+   "img/pizza-rema/04.jpg",
+   "img/pizza-rema/05.jpg",
+   "img/pizza-rema/06.webp",
+   "img/pizza-rema/07.webp",
+   "img/pizza-rema/08.webp"
+  ],
+  "cover": "img/pizza-rema.webp",
+  "group": "design",
+  "role": "Branding · Packaging"
+ },
+ {
+  "title": "Pets Star Logo",
   "tag": "Identity",
   "image": "img/logos.webp",
   "images": [
-   "img/logos/01.webp"
+   "img/logos/01.png"
   ],
   "cover": "img/logos.webp",
-  "group": "design"
+  "group": "design",
+  "role": "Logo design"
  },
  {
   "title": "Bayan El Remal",
@@ -113,23 +138,7 @@
    "img/bayan-el-remal/06.webp"
   ],
   "cover": "img/bayan-el-remal.webp",
-  "group": "design"
- },
- {
-  "title": "Pizza Rema",
-  "tag": "Branding",
-  "image": "img/pizza-rema.webp",
-  "images": [
-   "img/pizza-rema/01.webp",
-   "img/pizza-rema/02.webp",
-   "img/pizza-rema/03.webp",
-   "img/pizza-rema/04.webp",
-   "img/pizza-rema/05.webp",
-   "img/pizza-rema/06.webp",
-   "img/pizza-rema/07.webp",
-   "img/pizza-rema/08.webp"
-  ],
-  "cover": "img/pizza-rema.webp",
-  "group": "design"
+  "group": "design",
+  "role": "Brand identity"
  }
 ]
