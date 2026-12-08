@@ -1,87 +1,132 @@
 [
-  {
-    "title": "Packaging & Print",
-    "tag": "Packaging",
-    "image": "img/packaging-print.webp",
-    "images": [
-      "img/packaging-print/01.webp",
-      "img/packaging-print/02.webp",
-      "img/packaging-print/03.webp",
-      "img/packaging-print/04.webp",
-      "img/packaging-print/05.webp",
-      "img/packaging-print/06.webp",
-      "img/packaging-print/07.webp",
-      "img/packaging-print/08.webp",
-      "img/packaging-print/09.webp",
-      "img/packaging-print/10.webp",
-      "img/packaging-print/11.webp"
-    ],
-    "cover": "img/packaging-print.webp",
-    "group": "packaging"
-  },
-  {
-    "title": "Milkana",
-    "tag": "Packaging",
-    "image": "img/milkana.webp",
-    "images": [
-      "img/milkana/01.webp"
-    ],
-    "cover": "img/milkana.webp",
-    "group": "packaging"
-  },
-  {
-    "title": "Sarai Market",
-    "tag": "Products",
-    "image": "img/sarai-market-products.webp",
-    "images": [
-      "img/sarai-market/01.webp",
-      "img/sarai-market/02.webp",
-      "img/sarai-market/03.webp",
-      "img/sarai-market/04.webp",
-      "img/sarai-market/05.webp"
-    ],
-    "cover": "img/sarai-market-products.webp",
-    "group": "packaging"
-  },
-  {
-    "title": "Pizza Rema",
-    "tag": "Branding",
-    "image": "img/pizza-rema.webp",
-    "images": [
-      "img/pizza-rema/01.webp",
-      "img/pizza-rema/02.webp",
-      "img/pizza-rema/03.webp",
-      "img/pizza-rema/04.webp",
-      "img/pizza-rema/05.webp",
-      "img/pizza-rema/06.webp",
-      "img/pizza-rema/07.webp",
-      "img/pizza-rema/08.webp"
-    ],
-    "cover": "img/pizza-rema.webp",
-    "group": "packaging"
-  },
-  {
-    "title": "Social Media",
-    "tag": "Campaigns",
-    "image": "img/social-media.webp",
-    "images": [
-      "img/social-media/01.webp",
-      "img/social-media/02.webp",
-      "img/social-media/03.webp",
-      "img/social-media/04.webp",
-      "img/social-media/05.webp"
-    ],
-    "cover": "img/social-media.webp",
-    "group": "design"
-  },
-  {
-    "title": "Logos",
-    "tag": "Identity",
-    "image": "img/logos.webp",
-    "images": [
-      "img/logos/01.webp"
-    ],
-    "cover": "img/logos.webp",
-    "group": "design"
-  }
+ {
+  "title": "Packaging & Print",
+  "tag": "Packaging",
+  "image": "img/packaging-print.webp",
+  "images": [
+   "img/packaging-print/01.webp",
+   "img/packaging-print/02.webp",
+   "img/packaging-print/03.webp",
+   "img/packaging-print/04.webp",
+   "img/packaging-print/05.webp",
+   "img/packaging-print/06.webp",
+   "img/packaging-print/07.webp",
+   "img/packaging-print/08.webp",
+   "img/packaging-print/09.webp",
+   "img/packaging-print/10.webp",
+   "img/packaging-print/11.webp"
+  ],
+  "cover": "img/packaging-print.webp",
+  "group": "packaging"
+ },
+ {
+  "title": "Milkana",
+  "tag": "Packaging",
+  "image": "img/milkana.webp",
+  "images": [
+   "img/milkana/01.webp"
+  ],
+  "cover": "img/milkana.webp",
+  "group": "packaging"
+ },
+ {
+  "title": "Sarai Market",
+  "tag": "Products",
+  "image": "img/sarai-market-products.webp",
+  "images": [
+   "img/sarai-market/01.webp",
+   "img/sarai-market/02.webp",
+   "img/sarai-market/03.webp",
+   "img/sarai-market/04.webp",
+   "img/sarai-market/05.webp"
+  ],
+  "cover": "img/sarai-market-products.webp",
+  "group": "packaging"
+ },
+ {
+  "title": "Pizza Rema",
+  "tag": "Branding",
+  "image": "img/pizza-rema.webp",
+  "images": [
+   "img/pizza-rema/01.webp",
+   "img/pizza-rema/02.webp",
+   "img/pizza-rema/03.webp",
+   "img/pizza-rema/04.webp",
+   "img/pizza-rema/05.webp",
+   "img/pizza-rema/06.webp",
+   "img/pizza-rema/07.webp",
+   "img/pizza-rema/08.webp"
+  ],
+  "cover": "img/pizza-rema.webp",
+  "group": "packaging"
+ },
+ {
+  "title": "Metro & Khair Zaman",
+  "tag": "Branding",
+  "image": "img/metro-khairzaman.webp",
+  "images": [
+   "img/metro-khairzaman/01.webp",
+   "img/metro-khairzaman/02.webp",
+   "img/metro-khairzaman/03.webp",
+   "img/metro-khairzaman/04.webp",
+   "img/metro-khairzaman/05.webp",
+   "img/metro-khairzaman/06.webp",
+   "img/metro-khairzaman/07.webp",
+   "img/metro-khairzaman/08.webp",
+   "img/metro-khairzaman/09.webp",
+   "img/metro-khairzaman/10.webp"
+  ],
+  "cover": "img/metro-khairzaman.webp",
+  "group": "packaging"
+ },
+ {
+  "title": "Joud",
+  "tag": "Packaging",
+  "image": "img/joud.webp",
+  "images": [
+   "img/joud/01.webp",
+   "img/joud/02.webp"
+  ],
+  "cover": "img/joud.webp",
+  "group": "packaging"
+ },
+ {
+  "title": "Social Media",
+  "tag": "Campaigns",
+  "image": "img/social-media.webp",
+  "images": [
+   "img/social-media/01.webp",
+   "img/social-media/02.webp",
+   "img/social-media/03.webp",
+   "img/social-media/04.webp",
+   "img/social-media/05.webp"
+  ],
+  "cover": "img/social-media.webp",
+  "group": "design"
+ },
+ {
+  "title": "Logos",
+  "tag": "Identity",
+  "image": "img/logos.webp",
+  "images": [
+   "img/logos/01.webp"
+  ],
+  "cover": "img/logos.webp",
+  "group": "design"
+ },
+ {
+  "title": "Bayan El Remal",
+  "tag": "Branding",
+  "image": "img/bayan-el-remal.webp",
+  "images": [
+   "img/bayan-el-remal/01.webp",
+   "img/bayan-el-remal/02.webp",
+   "img/bayan-el-remal/03.webp",
+   "img/bayan-el-remal/04.webp",
+   "img/bayan-el-remal/05.webp",
+   "img/bayan-el-remal/06.webp"
+  ],
+  "cover": "img/bayan-el-remal.webp",
+  "group": "design"
+ }
 ]
